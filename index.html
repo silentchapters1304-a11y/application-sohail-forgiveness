@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry, Mam Ayesha 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Poppins, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    background: #12051c;
+}
+
+/* DREAMY ANIMATED BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    background:
+        radial-gradient(circle at 20% 20%, #762d70, transparent 40%),
+        radial-gradient(circle at 80% 70%, #493080, transparent 45%),
+        linear-gradient(135deg, #13041d, #2a103d, #10051e);
+    background-size: 200% 200%;
+    animation: bgMove 12s infinite alternate;
+}
+
+@keyframes bgMove {
+    to { background-position: 100% 100%; }
+}
+
+/* GLOWING ORBS */
+
+.orb {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .35;
+    z-index: -3;
+    animation: floatOrb 10s infinite alternate;
+}
+
+.orb1 {
+    background: #ff68cb;
+    top: -100px;
+    left: -100px;
+}
+
+.orb2 {
+    background: #a17aff;
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 3s;
+}
+
+@keyframes floatOrb {
+    to { transform: translate(120px, 100px) scale(1.3); }
+}
+
+/* PARTICLES */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 10px #ffb8fa;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.5); }
+    to { opacity: 1; transform: scale(1.8); }
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 25px;
+    opacity: .5;
+    animation: floatHeart linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: .7; }
+    100% {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.card {
+    width: 100%;
+    max-width: 750px;
+    padding: 45px 25px;
+    border: 1px solid #ffffff25;
+    border-radius: 30px;
+    background: #ffffff0b;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 70px #ff72dd12;
+    text-align: center;
+    animation: entrance 1.5s ease;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #e5a8ff;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 55px);
+    font-weight: 600;
+    background: linear-gradient(90deg, #fff, #ffb4e9, #d5b7ff, #fff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shine 5s infinite linear;
+}
+
+@keyframes shine {
+    to { background-position: 300%; }
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(40px, 8vw, 65px);
+    color: #ffb9e9;
+    margin: 15px 0;
+    text-shadow: 0 0 20px #ff8bd655;
+}
+
+.message {
+    max-width: 550px;
+    margin: 25px auto;
+    color: #e3d6f1;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.heartIcon {
+    font-size: 65px;
+    margin: 20px 0;
+    animation: heartBeat 2s infinite;
+    filter: drop-shadow(0 0 15px #ff65bd);
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    padding: 15px 32px;
+    border-radius: 50px;
+    border: 1px solid #ffb6ed80;
+    background: linear-gradient(135deg, #c84dba, #8654d6);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 0 25px #ff6bdc30;
+    transition: .4s;
+}
+
+.btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 40px #ff6bdc70;
+}
+
+/* PAGE TRANSITION */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: pageEnter 1.2s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* POETRY */
+
+.poetry {
+    margin: 30px auto;
+    padding: 25px;
+    max-width: 550px;
+    border: 1px solid #ffb6ed30;
+    border-radius: 20px;
+    background: #ffffff06;
+    color: #ffd7f2;
+    line-height: 2.3;
+    font-size: 15px;
+    box-shadow: 0 0 25px #ff6bdc10;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #ffb9e9;
+    margin-top: 30px;
+}
+
+.footer {
+    color: #a58cb9;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
+
+@media(max-width: 480px) {
+    .card { padding: 35px 18px; }
+    .message { font-size: 13px; }
+    .poetry { font-size: 13px; padding: 20px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="particles" id="particles"></div>
+
+<div class="container">
+<div class="card">
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+
+<div class="tag">A LITTLE MESSAGE FROM THE HEART ✨</div>
+
+<div class="heartIcon">💗</div>
+
+<h1>You Have To Say Something...</h1>
+
+<div class="script">Dear Mam Ayesha</div>
+
+<p class="message">
+Sometimes we make mistakes without realizing
+how much they can hurt someone.<br><br>
+
+And sometimes, our hearts have a lot to say
+but we don't know where to begin.<br><br>
+
+Today, I made a little something
+with a sincere heart and a simple wish...
+to say something that truly matters. 💌
+</p>
+
+<button class="btn" onclick="openPage()">
+Please Open My Heart 💗
+</button>
+
+<div class="footer">
+A SMALL MESSAGE WITH A BIG HEART
+</div>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+<div class="tag">FROM THE BOTTOM OF MY HEART 💌</div>
+
+<div class="heartIcon">🌸</div>
+
+<h1>I'm Truly Sorry</h1>
+
+<div class="script">Mam Ayesha</div>
+
+<p class="message">
+Mam, I know you are upset with me,
+and honestly, I feel bad about it.<br><br>
+
+If I said something wrong,
+made a mistake, or did something
+that hurt your feelings,
+I sincerely apologize.<br><br>
+
+I never wanted to disrespect you.
+You are someone I respect a lot,
+and I truly value your kindness,
+guidance and everything you teach us.<br><br>
+
+I know a simple sorry cannot
+undo a mistake, but I hope
+it can be the beginning of making things right.<br><br>
+
+I will try to learn from my mistake
+and do better next time.
+I hope one day you can forgive me. ❤️
+</p>
+
+<div class="poetry">
+
+ناراضگی ہو تو دل سے مٹا دیجیے<br>
+میری غلطی کو ایک بار بھلا دیجیے<br><br>
+
+دل سے کہتا ہوں معافی کا طلبگار ہوں<br>
+آپ کی عزت ہمیشہ میرے دل کے پاس ہے<br><br>
+
+غلطی ہوئی ہے تو مانتا ہوں میں<br>
+بس ایک موقع بہتر بننے کا چاہتا ہوں
+
+</div>
+
+<div class="heartIcon">💖</div>
+
+<h1 style="font-size:30px;">
+I'm Sorry, Mam
+</h1>
+
+<div class="script">
+With Respect & Sincerity
+</div>
+
+<p class="message">
+Thank you for reading my little message.<br>
+I really hope I can make things right.
+</p>
+
+<div class="signature">
+Your Student ❤️
+</div>
+
+<button class="btn" onclick="backPage()">
+Read Again 💌
+</button>
+
+<div class="footer">
+MADE WITH RESPECT AND A SINCERE HEART
+</div>
+
+</section>
+
+</div>
+</div>
+
+<script>
+
+/* PAGE SWITCH */
+
+function openPage() {
+    document.getElementById("page1").classList.remove("active");
+
+    setTimeout(() => {
+        document.getElementById("page2").classList.add("active");
+        window.scrollTo({top:0, behavior:"smooth"});
+    }, 200);
+}
+
+function backPage() {
+    document.getElementById("page2").classList.remove("active");
+
+    setTimeout(() => {
+        document.getElementById("page1").classList.add("active");
+        window.scrollTo({top:0, behavior:"smooth"});
+    }, 200);
+}
+
+/* STARS */
+
+const particles = document.getElementById("particles");
+
+for(let i=0; i<70; i++) {
+    let star = document.createElement("div");
+    star.className = "particle";
+
+    star.style.left = Math.random()*100 + "%";
+    star.style.top = Math.random()*100 + "%";
+    star.style.animationDelay = Math.random()*4 + "s";
+    star.style.animationDuration = 2+Math.random()*4+"s";
+
+    particles.appendChild(star);
+}
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+
+    heart.innerHTML = ["💗","💖","💕","🌸","✨"][
+        Math.floor(Math.random()*5)
+    ];
+
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.animationDuration = 6+Math.random()*7+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),14000);
+}
+
+setInterval(createHeart,900);
+
+</script>
+
+</body>
+</html>
